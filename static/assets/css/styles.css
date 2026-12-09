@@ -1,0 +1,900 @@
+/* ==========================================================================
+   Everest Car Accessories — "Drive in Style"
+   Automotive Racing & Carbon-Fiber Theme (Screenshot Recreation)
+   ========================================================================== */
+
+:root {
+  --bg-pure-black: #050507;
+  --bg-charcoal: #0d0e12;
+  --bg-panel: #13151b;
+  --red-bright: #e51212;
+  --red-deep: #9e0808;
+  --red-glow: rgba(229, 18, 18, 0.48);
+  --silver-white: #f8fafc;
+  --silver-light: #d1d5db;
+  --silver-muted: #9ca3af;
+  --border-card: rgba(255, 255, 255, 0.2);
+  --font-display: "Montserrat", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-script: "Caveat", cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+}
+
+body {
+  background-color: var(--bg-pure-black);
+  color: var(--silver-white);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Carbon Fiber Texture & Racing Corner Accents */
+.carbon-bg {
+  background-color: #090a0d;
+  background-image:
+    linear-gradient(27deg, #111318 5px, transparent 5px),
+    linear-gradient(207deg, #111318 5px, transparent 5px),
+    linear-gradient(27deg, #171920 5px, transparent 5px),
+    linear-gradient(207deg, #171920 5px, transparent 5px),
+    linear-gradient(90deg, #0d0e12 10px, transparent 10px),
+    linear-gradient(#0d0e12 25%, #0a0b0e 25%, #0a0b0e 50%, transparent 50%, transparent 75%, #12141a 75%, #12141a);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px, 0 8px, 8px 0, 0 0, 0 0;
+}
+
+.racing-stripes-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.racing-stripes-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -60px;
+  width: 260px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    -35deg,
+    rgba(229, 18, 18, 0.85) 0 18px,
+    transparent 18px 34px,
+    rgba(158, 8, 8, 0.55) 34px 48px,
+    transparent 48px 180px
+  );
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.racing-stripes-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Red Horizontal Section Heading Lines (matches screenshot) */
+.section-title-lined {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.section-title-lined::before,
+.section-title-lined::after {
+  content: "";
+  flex: 1;
+  max-width: 340px;
+  height: 2px;
+}
+
+.section-title-lined::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), var(--red-bright));
+}
+
+.section-title-lined::after {
+  background: linear-gradient(90deg, var(--red-bright), rgba(255, 255, 255, 0.35), transparent);
+}
+
+.heading-sport {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.heading-sport .accent-red {
+  color: var(--red-bright);
+}
+
+.text-red-bright {
+  color: var(--red-bright);
+}
+
+.red-glow-divider {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--red-bright) 50%, transparent 100%);
+  box-shadow: 0 0 14px var(--red-glow);
+}
+
+/* ==========================================================================
+   1. Header & Navbar (Matches Screenshot)
+   ========================================================================== */
+.navbar-everest {
+  background: linear-gradient(180deg, rgba(10, 11, 15, 0.98) 0%, rgba(15, 17, 22, 0.95) 100%);
+  border-bottom: 1px solid rgba(229, 18, 18, 0.4);
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.75);
+  padding: 0.45rem 0;
+}
+
+.brand-crest {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 16px rgba(229, 18, 18, 0.35);
+  background: #000;
+  flex-shrink: 0;
+}
+
+.brand-crest img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-name-main {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.brand-name-sub {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--silver-light);
+  margin-top: 2px;
+}
+
+.brand-tagline-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-script);
+  font-size: 0.88rem;
+  color: var(--red-bright);
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.brand-tagline-bar::before,
+.brand-tagline-bar::after {
+  content: "";
+  width: 14px;
+  height: 1px;
+  background: rgba(229, 18, 18, 0.75);
+}
+
+/* Icon-above-label Nav Items */
+.nav-icon-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.45rem 0.85rem !important;
+  border-radius: 8px;
+  color: var(--silver-light) !important;
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: all 0.22s ease;
+}
+
+.nav-icon-link i {
+  font-size: 1.05rem;
+}
+
+.nav-icon-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nav-icon-link.active {
+  background: linear-gradient(180deg, #ef1a1a 0%, #b70a0a 100%);
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(229, 18, 18, 0.45);
+}
+
+.btn-pill-wa {
+  background: rgba(12, 18, 14, 0.9);
+  border: 1.5px solid #25d366;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.42rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  box-shadow: 0 0 12px rgba(37, 211, 102, 0.25);
+  transition: all 0.22s ease;
+}
+
+.btn-pill-wa:hover {
+  background: #25d366;
+  color: #050507;
+}
+
+.btn-pill-call {
+  background: rgba(18, 20, 26, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.42rem 1rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  transition: all 0.22s ease;
+}
+
+.btn-pill-call:hover {
+  background: #ffffff;
+  color: #050507;
+}
+
+/* ==========================================================================
+   2. Hero Section (Text Left, Black Car + Red Glow Right)
+   ========================================================================== */
+.hero-racing {
+  position: relative;
+  min-height: 540px;
+  padding: 4.5rem 0 2.75rem;
+  background:
+    radial-gradient(ellipse at 72% 48%, rgba(229, 18, 18, 0.3) 0%, rgba(160, 10, 10, 0.1) 35%, transparent 65%),
+    radial-gradient(circle at 18% 35%, rgba(255, 255, 255, 0.04) 0%, transparent 45%),
+    #060709;
+  overflow: hidden;
+}
+
+.hero-racing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -30deg,
+    rgba(229, 18, 18, 0.07) 0 2px,
+    transparent 2px 46px
+  );
+  pointer-events: none;
+}
+
+.hero-title-main {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.6vw, 3.85rem);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.05;
+  color: #ffffff;
+  margin-bottom: 1.1rem;
+}
+
+.hero-title-main span {
+  color: var(--red-bright);
+  display: block;
+}
+
+.hero-desc {
+  color: var(--silver-light);
+  font-size: 1rem;
+  max-width: 470px;
+  margin-bottom: 1.85rem;
+}
+
+.btn-hero-red {
+  background: linear-gradient(180deg, #f01919 0%, #b50909 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 130, 130, 0.4);
+  border-radius: 999px;
+  padding: 0.72rem 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  box-shadow: 0 6px 24px rgba(229, 18, 18, 0.45);
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.btn-hero-red:hover {
+  color: #ffffff;
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.btn-hero-dark {
+  background: rgba(15, 17, 22, 0.85);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 0.72rem 1.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: all 0.22s ease;
+}
+
+.btn-hero-dark:hover {
+  color: #050507;
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+.hero-car-stage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(229, 18, 18, 0.45);
+  box-shadow:
+    0 24px 54px rgba(0, 0, 0, 0.9),
+    0 0 42px rgba(229, 18, 18, 0.3);
+}
+
+.hero-car-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 95%, rgba(229, 18, 18, 0.42), transparent 55%),
+    linear-gradient(90deg, rgba(6, 7, 9, 0.65) 0%, transparent 25%);
+  pointer-events: none;
+}
+
+.hero-car-stage img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-plate-badge {
+  position: absolute;
+  bottom: 14px;
+  right: 16px;
+  z-index: 2;
+  background: rgba(8, 9, 12, 0.86);
+  border: 1px solid var(--red-bright);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  padding: 0.3rem 0.85rem;
+  border-radius: 4px;
+  box-shadow: 0 0 12px var(--red-glow);
+}
+
+.hero-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 2rem;
+}
+
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 0;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.hero-dot.active {
+  background: var(--red-bright);
+  box-shadow: 0 0 10px var(--red-bright);
+  transform: scale(1.18);
+}
+
+/* ==========================================================================
+   3. Our Services (8-Card Grid + Centered 9th Card)
+   ========================================================================== */
+.services-section {
+  padding: 3.75rem 0 4rem;
+}
+
+.service-tile {
+  position: relative;
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1.5px solid var(--border-card);
+  background: #0d0f13;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+  text-decoration: none;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--red-bright);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.85), 0 0 20px var(--red-glow);
+}
+
+.service-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.service-tile:hover img {
+  transform: scale(1.07);
+}
+
+.service-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 5, 7, 0.1) 25%, rgba(5, 5, 7, 0.92) 95%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0.85rem 0.75rem;
+}
+
+.service-tile-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+}
+
+/* ==========================================================================
+   3B. Accessories & Spare Parts Viewing + Add Space
+   ========================================================================== */
+.accessories-section {
+  padding: 4rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(229, 18, 18, 0.35);
+}
+
+.catalog-toolbar {
+  background: rgba(18, 20, 26, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+
+.cat-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--silver-light);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.42rem 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cat-pill:hover {
+  border-color: var(--red-bright);
+  color: #ffffff;
+}
+
+.cat-pill.active {
+  background: var(--red-bright);
+  border-color: var(--red-bright);
+  color: #ffffff;
+  box-shadow: 0 0 14px var(--red-glow);
+}
+
+.accessory-card {
+  background: var(--bg-panel);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.accessory-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--red-bright);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 18px rgba(229, 18, 18, 0.25);
+}
+
+.accessory-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: #08090c;
+  overflow: hidden;
+}
+
+.accessory-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.accessory-cat-badge {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  background: rgba(5, 5, 7, 0.85);
+  border: 1px solid rgba(229, 18, 18, 0.6);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.22rem 0.6rem;
+  border-radius: 4px;
+}
+
+.accessory-body {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.accessory-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.3rem;
+}
+
+.accessory-desc {
+  font-size: 0.83rem;
+  color: var(--silver-muted);
+  margin-bottom: 0.9rem;
+  flex: 1 1 auto;
+}
+
+.accessory-price {
+  font-weight: 700;
+  color: var(--red-bright);
+  font-size: 0.92rem;
+}
+
+.add-drawer-panel {
+  background: linear-gradient(160deg, #161820 0%, #0d0f13 100%);
+  border: 1.5px solid rgba(229, 18, 18, 0.6);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75), 0 0 24px rgba(229, 18, 18, 0.16);
+}
+
+/* ==========================================================================
+   4. About Everest
+   ========================================================================== */
+.about-section {
+  padding: 4.25rem 0;
+}
+
+.about-shop-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85), 0 0 25px rgba(229, 18, 18, 0.22);
+}
+
+.about-shop-card img {
+  width: 100%;
+  height: 310px;
+  object-fit: cover;
+  filter: brightness(0.84) contrast(1.08);
+}
+
+.about-shop-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: rgba(6, 7, 10, 0.86);
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid rgba(229, 18, 18, 0.55);
+}
+
+.about-shop-badge img {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.about-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.about-feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: rgba(229, 18, 18, 0.15);
+  border: 1px solid rgba(229, 18, 18, 0.45);
+  color: var(--red-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.about-feature-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   5. Our Work Gallery (6-Tile Horizontal Row + Split Before/After Tile)
+   ========================================================================== */
+.gallery-section {
+  padding: 3.75rem 0 4rem;
+}
+
+.gallery-tile {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: #0d0e12;
+  cursor: pointer;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.gallery-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--red-bright);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.8), 0 0 18px var(--red-glow);
+}
+
+.gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-ba-split {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.gallery-ba-half {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-ba-half img {
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-ba-before img {
+  filter: grayscale(70%) brightness(0.68) contrast(0.75);
+}
+
+.gallery-ba-after img {
+  transform: translateX(-50%);
+}
+
+.gallery-ba-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #ffffff;
+  z-index: 2;
+}
+
+.gallery-ba-pill {
+  position: absolute;
+  bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--red-bright);
+  color: #ffffff;
+  z-index: 3;
+}
+
+.gallery-ba-pill-left {
+  left: 6px;
+  background: rgba(16, 18, 24, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.gallery-ba-pill-right {
+  right: 6px;
+}
+
+/* ==========================================================================
+   6. Contact Section (3 Columns: Info Left | Form Center | Map Right)
+   ========================================================================== */
+.contact-section {
+  padding: 4rem 0;
+  border-top: 1px solid rgba(229, 18, 18, 0.35);
+}
+
+.contact-input {
+  background-color: #16181f;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
+}
+
+.contact-input::placeholder {
+  color: #8c93a0;
+}
+
+.contact-input:focus {
+  background-color: #1b1e26;
+  color: #ffffff;
+  border-color: var(--red-bright);
+  box-shadow: 0 0 0 0.18rem rgba(229, 18, 18, 0.22);
+}
+
+.map-placeholder-card {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  height: 100%;
+  min-height: 225px;
+  background: #14171d;
+}
+
+.map-placeholder-card iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 225px;
+  border: 0;
+}
+
+.map-placeholder-banner {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  background: rgba(6, 7, 10, 0.88);
+  border: 1px solid rgba(229, 18, 18, 0.5);
+  color: #f3f4f6;
+  font-size: 0.74rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   7. Footer
+   ========================================================================== */
+.footer-racing {
+  background-color: #050507;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 2.25rem 0 1.5rem;
+}
+
+.footer-nav-inline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav-inline a {
+  color: var(--silver-light);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+
+.footer-nav-inline a:hover {
+  color: var(--red-bright);
+}
+
+.social-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.social-circle:hover {
+  background: var(--red-bright);
+  border-color: var(--red-bright);
+  color: #ffffff;
+}
+
+.footer-script-tagline {
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  color: #e5e7eb;
+  line-height: 1;
+}
+
+/* Mobile Responsive Polish */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background: #0d0e12;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 0.65rem;
+  }
+
+  .nav-icon-link {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.65rem;
+  }
+
+  .hero-car-stage img {
+    height: 270px;
+  }
+}
