@@ -45,8 +45,7 @@ INSTALLED_APPS = [
 ]
 
 if USE_CLOUDINARY:
-    INSTALLED_APPS.insert(INSTALLED_APPS.index("django.contrib.staticfiles"), "cloudinary_storage")
-    INSTALLED_APPS.append("cloudinary")
+    INSTALLED_APPS.extend(["cloudinary_storage", "cloudinary"])
     CLOUDINARY_STORAGE = {
         "CLOUD_NAME": os.environ["CLOUDINARY_CLOUD_NAME"],
         "API_KEY": os.environ["CLOUDINARY_API_KEY"],
